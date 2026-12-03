@@ -4,10 +4,11 @@ from fastapi import APIRouter, Depends, Query
 
 from src.cache import client
 from src.database import pool
-from src.domain import contract, decision
+from src.domain import contract, decision, metering
 from src.enums import Role
 from src.models import audit
 from src.principal import require
+from src.schemas.metering import MeteringBatchCreate
 
 
 router = APIRouter(tags=["Operations"])
@@ -30,6 +31,10 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "metering": {
+            **metering.METERING_WORKFLOW,
+            "create_schema": MeteringBatchCreate.model_json_schema(),
+        },
     }
 
 
